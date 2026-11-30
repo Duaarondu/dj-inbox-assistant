@@ -150,7 +150,11 @@ export default function Setup() {
             {gmail?.connected && gmail.status === "ready" && (
               <p>
                 <Link className="primary" href="/inbox">Open your inbox →</Link>{" "}
-                <button onClick={syncAgain}>Sync again</button>
+                <button onClick={syncAgain}>Sync again</button>{" "}
+                {/* Testing-mode tokens last 7 days: reconnect before they expire (e.g. the day before a demo). */}
+                <button onClick={connectGmail} disabled={connecting}>
+                  {connecting ? "Opening Google…" : "Reconnect Gmail"}
+                </button>
               </p>
             )}
             {(!gmail?.connected || gmail.status === "error") && (
